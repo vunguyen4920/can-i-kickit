@@ -9,8 +9,11 @@ return {
           create = 'terminal',
         },
         tools = {
-          ['fcc-claude'] = {
+          ['claudep'] = {
             cmd = { 'fcc-claude' },
+            env = {
+              CLAUDE_CONFIG_DIR = vim.fn.expand '$HOME/.claude-personal',
+            },
             resume = { '--resume' },
             continue = { '--continue' },
             format = function(text)
@@ -26,6 +29,7 @@ return {
 
               return ret
             end,
+            is_proc = '\\<fcc%-claude\\>',
           },
         },
       },
