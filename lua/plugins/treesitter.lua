@@ -126,4 +126,5 @@ return {
   },
   { 'davidmh/mdx.nvim', event = 'BufRead *.mdx', opts = {} },
   { 'fei6409/log-highlight.nvim', event = 'BufRead *.log', opts = {} },
+  { 'delphinus/vim-firestore', ft = 'firestore' },
 }
