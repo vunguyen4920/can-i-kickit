@@ -265,6 +265,7 @@ return {
         'prettier',
         'eslint_d',
         'biome',
+        'yamlfmt',
 
         -- linters
         'markdownlint-cli2',

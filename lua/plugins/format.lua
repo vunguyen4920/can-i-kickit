@@ -95,7 +95,7 @@ return {
             return { first(bufnr, 'prettier'), 'eslint_d' }
           end,
           xml = { 'prettier', stop_after_first = true },
-          yaml = { 'prettier', stop_after_first = true },
+          yaml = { 'prettier', 'yamlfmt', stop_after_first = true },
           svg = function(bufnr)
             if conform.get_formatter_info('biome-check', bufnr).available then return { 'biome-check' } end
             return { first(bufnr, 'prettier'), 'eslint_d' }
