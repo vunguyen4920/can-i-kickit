@@ -250,7 +250,7 @@ return {
         somesass_ls = {},
         svelte = {},
         tailwindcss = {},
-        taplo = {},
+        tombi = {},
         tsc = {},
         ts_ls = {
           init_options = {
