@@ -5,3 +5,5 @@ nvim
 
 spell/
 .aider*
+
+.DS_Store

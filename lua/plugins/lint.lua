@@ -35,13 +35,13 @@ return {
           local ft = vim.bo.filetype
           local js_types = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact' }
           if not vim.tbl_contains(js_types, ft) then
-            lint.try_lint()
+            if vim.bo.modifiable then lint.try_lint() end
             return
           end
           local original_cwd = vim.fn.getcwd()
           local node_modules_dir = find_nearest_node_modules_dir()
           if node_modules_dir then vim.cmd('cd ' .. node_modules_dir) end
-          lint.try_lint()
+          if vim.bo.modifiable then lint.try_lint() end
           vim.cmd('cd ' .. original_cwd)
         end,
       })

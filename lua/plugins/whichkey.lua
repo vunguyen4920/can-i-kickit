@@ -3,6 +3,8 @@ return {
     'folke/which-key.nvim',
     event = 'VimEnter', -- Sets the loading event to 'VimEnter'
     init = function() dofile(vim.g.base46_cache .. 'whichkey') end,
+    ---@type wk.Opts
+    ---@diagnostic disable-next-line: missing-fields
     opts = {
       delay = 0,
       icons = {

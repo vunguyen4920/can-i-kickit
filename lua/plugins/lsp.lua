@@ -18,6 +18,9 @@ return {
     cmd = { 'Mason', 'MasonInstall', 'MasonUpdate' },
     build = ':MasonUpdate',
     init = function() dofile(vim.g.base46_cache .. 'mason') end,
+    ---@module 'mason.settings'
+    ---@type MasonSettings
+    ---@diagnostic disable-next-line: missing-fields
     opts = {},
   },
   {
@@ -154,6 +157,7 @@ return {
             return diagnostic_message[diagnostic.severity]
           end,
         },
+        jump = { float = true },
       }
 
       local vue_language_server_path = vim.fn.expand('$MASON/packages' .. '/vue-language-server/' .. '/node_modules/@vue/language-server')
@@ -166,6 +170,27 @@ return {
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
         lua_ls = {
+          on_init = function(client)
+            if client.workspace_folders then
+              local path = client.workspace_folders[1].name
+              if path ~= vim.fn.stdpath 'config' and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc')) then return end
+            end
+
+            client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
+              runtime = {
+                version = 'LuaJIT',
+                path = { 'lua/?.lua', 'lua/?/init.lua' },
+              },
+              workspace = {
+                checkThirdParty = false,
+                --  See https://github.com/neovim/nvim-lspconfig/issues/3189
+                library = vim.tbl_extend('force', vim.api.nvim_get_runtime_file('', true), {
+                  '${3rd}/luv/library',
+                  '${3rd}/busted/library',
+                }),
+              },
+            })
+          end,
           settings = {
             Lua = {
               hint = {
@@ -280,21 +305,6 @@ return {
         vim.lsp.config(server, config)
         vim.lsp.enable(server)
       end
-
-      -- NOTE: Some servers still require the nvim-lspconfig setup until they are updated
-      -- Use this template inside the for loop if you encounter issues with an lsp
-      --
-      -- if server == 'example_server' or server == 'example_server2' then
-      --   -- This handles overriding only values explicitly passed
-      --   -- by the server configuration above. Useful when disabling
-      --   -- certain features of an LSP (for example, turning off formatting for ts_ls)
-      --   local capabilities = require('blink.cmp').get_lsp_capabilities()
-      --   config.capabilities = vim.tbl_deep_extend('force', {}, capabilities, config.capabilities or {})
-      --   require('mason-lspconfig')[server].setup(config)
-      -- else
-      --   vim.lsp.config(server, config)
-      --   vim.lsp.enable(server)
-      -- end
     end,
   },
 }

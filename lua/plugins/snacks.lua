@@ -32,11 +32,6 @@ return {
         desc = '[S]earch [C]ommands',
       },
       {
-        '<leader>sg',
-        function() Snacks.picker.grep() end,
-        desc = '[S]earch by [G]rep',
-      },
-      {
         '<leader>s/',
         function() Snacks.picker.grep() end,
         desc = '[S]earch by [G]rep',
@@ -96,12 +91,12 @@ return {
 
           keys = {
             { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
-            { icon = ' ', key = 'g', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
+            { icon = ' ', key = '/', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
             { icon = ' ', key = 'b', desc = 'Git Branch', action = ":lua Snacks.dashboard.pick('git_branches')" },
             { icon = ' ', key = 'r', desc = 'Recent Files', action = ":lua Snacks.dashboard.pick('oldfiles')" },
             { icon = ' ', key = 'c', desc = 'Config', action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
             { icon = ' ', key = 'v', desc = 'Visit Repo', action = ':lua Snacks.gitbrowse()' },
-            { icon = ' ', key = 's', desc = 'Restore Session', section = 'session' },
+            { icon = ' ', key = '.', desc = 'Restore Session', section = 'session' },
             { icon = '󰒲 ', key = 'L', desc = 'Lazy', action = ':Lazy', enabled = package.loaded.lazy ~= nil },
             { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
           },

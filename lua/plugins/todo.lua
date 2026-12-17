@@ -4,6 +4,9 @@ return {
     event = 'VimEnter',
     dependencies = { 'nvim-lua/plenary.nvim' },
     init = function() dofile(vim.g.base46_cache .. 'todo') end,
+    ---@module 'todo-comments'
+    ---@type TodoOptions
+    ---@diagnostic disable-next-line: missing-fields
     opts = { signs = false },
     keys = {
       ---@diagnostic disable-next-line: undefined-field
