@@ -78,8 +78,12 @@ return {
           local language = vim.treesitter.language.get_lang(filetype)
           if not language then return end
 
+          -- Check if the buffer is valid (might not be after install completes)
+          if not vim.api.nvim_buf_is_valid(buf) then return end
+
           -- check if parser exists and load it
           if not vim.treesitter.language.add(language) then return end
+
           -- enables syntax highlighting and other treesitter features
           vim.treesitter.start(buf, language)
 

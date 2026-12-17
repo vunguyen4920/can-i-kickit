@@ -7,12 +7,6 @@ return {
     event = 'BufReadPost',
   },
   {
-    'mvllow/modes.nvim',
-    tag = 'v0.2.1',
-    event = 'BufEnter',
-    opts = {},
-  },
-  {
     'axelvc/template-string.nvim',
     event = 'BufEnter',
     opts = {

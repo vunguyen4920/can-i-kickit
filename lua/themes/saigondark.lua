@@ -80,18 +80,6 @@ M.polish_hl = {
       fg = M.base_30.yellow,
       bg = M.base_30.black,
     },
-    ModesCopy = {
-      bg = M.base_30.sun,
-    },
-    ModesDelete = {
-      bg = M.base_30.pink,
-    },
-    ModesInsert = {
-      bg = M.base_30.cyan,
-    },
-    ModesVisual = {
-      bg = M.base_30.purple,
-    },
     DebugPrintLine = {
       bg = M.base_30.one_bg,
       italic = true,
