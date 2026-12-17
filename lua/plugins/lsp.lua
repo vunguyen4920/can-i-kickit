@@ -157,7 +157,15 @@ return {
             return diagnostic_message[diagnostic.severity]
           end,
         },
-        jump = { float = true },
+        jump = {
+          on_jump = function(_, bufnr)
+            vim.diagnostic.open_float {
+              bufnr = bufnr,
+              scope = 'cursor',
+              focus = false,
+            }
+          end,
+        },
       }
 
       local vue_language_server_path = vim.fn.expand('$MASON/packages' .. '/vue-language-server/' .. '/node_modules/@vue/language-server')

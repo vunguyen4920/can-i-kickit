@@ -63,7 +63,7 @@ return {
       },
       {
         '<leader>sn',
-        function() Snacks.picker.files { cwd = vim.fn.stdpath 'config' } end,
+        function() Snacks.picker.files { cwd = vim.fn.stdpath 'config', follow = true } end,
         desc = '[S]earch [N]eovim Config',
       },
       { '<leader>su', function() Snacks.picker.undo() end, desc = '[S]earch [U]ndo' },
