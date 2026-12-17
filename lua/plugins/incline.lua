@@ -22,18 +22,14 @@ return {
             local icons = { removed = '', changed = '', added = '' }
             local signs = vim.b[props.buf].gitsigns_status_dict
             local labels = {}
-            if signs == nil then
-              return labels
-            end
+            if signs == nil then return labels end
             for name, icon in pairs(icons) do
               if tonumber(signs[name]) and signs[name] > 0 then
                 table.insert(labels, { icon .. ' ' .. signs[name], group = 'Diff' .. name })
                 table.insert(labels, { ' ' })
               end
             end
-            if #labels > 0 then
-              table.insert(labels, { '| ' })
-            end
+            if #labels > 0 then table.insert(labels, { '| ' }) end
             return labels
           end
 

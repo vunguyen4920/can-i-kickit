@@ -2,9 +2,7 @@ return {
   {
     'MagicDuck/grug-far.nvim',
     cmd = { 'GrugFar', 'GrugBarWithin' },
-    init = function()
-      dofile(vim.g.base46_cache .. 'grug_far')
-    end,
+    init = function() dofile(vim.g.base46_cache .. 'grug_far') end,
     opts = {
       keymaps = {
         close = { n = 'q' },
@@ -16,9 +14,7 @@ return {
       return {
         {
           '<leader>ff',
-          function()
-            grug.open { transient = true }
-          end,
+          function() grug.open { transient = true } end,
           mode = '',
           desc = 'Grug [F]ind',
         },

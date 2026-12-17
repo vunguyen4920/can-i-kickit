@@ -37,9 +37,7 @@ return {
       vim.api.nvim_create_autocmd('BufUnload', {
         pattern = 'oil://*',
         callback = function()
-          if vim.api.nvim_buf_get_name(0) == '' then
-            vim.cmd 'confirm q'
-          end
+          if vim.api.nvim_buf_get_name(0) == '' then vim.cmd 'confirm q' end
         end,
       })
 
@@ -49,9 +47,7 @@ return {
         local argv0 = vim.fn.argv(0)
         ---@cast argv0 string
         local stat = vim.uv.fs_stat(argv0)
-        if stat and stat.type == 'directory' then
-          require('lazy').load { plugins = { 'oil.nvim' } }
-        end
+        if stat and stat.type == 'directory' then require('lazy').load { plugins = { 'oil.nvim' } } end
       end
       if not require('lazy.core.config').plugins['oil.nvim']._.loaded then
         vim.api.nvim_create_autocmd('BufNew', {
@@ -90,9 +86,7 @@ return {
             local oil = require 'oil'
             local entry = oil.get_cursor_entry()
             local dir = oil.get_current_dir()
-            if not entry or not dir then
-              return
-            end
+            if not entry or not dir then return end
 
             local abs_path = dir .. entry.name
             vim.fn.setreg(vim.v.register, abs_path)
@@ -106,9 +100,7 @@ return {
             local entry = oil.get_cursor_entry()
             local dir = oil.get_current_dir()
 
-            if not entry or not dir then
-              return
-            end
+            if not entry or not dir then return end
 
             local abs_path = dir .. entry.name
             local rel_path = vim.fn.fnamemodify(abs_path, ':.')
