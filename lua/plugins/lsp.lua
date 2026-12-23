@@ -220,6 +220,7 @@ return {
         },
         astro = {},
         biome = {},
+        clice = {},
         copilot = {},
         css_variables = {},
         cssls = {},
@@ -291,15 +292,17 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
 
       vim.list_extend(ensure_installed, {
+        'biome',
+
         -- formatters
         'stylua', -- Used to format Lua code
         'prettierd',
         'prettier',
-        'eslint_d',
-        'biome',
         'yamlfmt',
+        'clang-format',
 
         -- linters
+        'eslint_d',
         'markdownlint-cli2',
         'selene',
       })

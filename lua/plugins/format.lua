@@ -103,6 +103,8 @@ return {
             return { first(bufnr, 'prettier'), 'eslint_d' }
           end,
           lua = { 'stylua' },
+          c = { 'clang-format' },
+          cpp = { 'clang-format' },
         },
       }
     end,
